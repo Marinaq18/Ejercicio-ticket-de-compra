@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio ticket de compra</title>
+<style>
+    * { font-size: 20px;
+       
+    }
+    #lista {height:300px;
+           width:30% ;
+           border: 3px solid black;
+           border-radius: 7px;
+           padding: 30px;
+           margin:10px;
+           overflow: scroll;
+        }
+    #total {font-size: 40px}
+    
+</style> 
+</head>
+<body>
+    <form action="/procesa.php" method="get">
+        <label for="concepto"> Concepto:</label>
+        <input type="text" id="concepto" name="concepto">
+        <label for="importe"> Importe:</label>
+        <input type="text" id="importe" name="importe">
+        <button type="button" id="btnAnadir" value="Añadir datos">Añadir</button>
+        <button type="reset" id="reiniciar" value="Reiniciar"> Reiniciar</button>
+        
+    </form>
+<div id="lista">
+</div>
+<h1 id="total"> 0 </h1>
+    <script>
+        
+        let acumulado = 0;
+
+        document.getElementById('btnAnadir').onclick = function() {
+        let nombre = document.getElementById('concepto').value;
+        let precio = document.getElementById('importe').value;
+
+        document.getElementById('lista').innerHTML += nombre + "<br>";
+
+        acumulado = acumulado + Number(precio);
+
+        document.getElementById('total').innerText = acumulado;
+    }
+
+    </script>
+</body>
+</html>
